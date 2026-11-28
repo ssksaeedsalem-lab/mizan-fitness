@@ -1,0 +1,394 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* =========================================================================
+   Authentic Official Thmanyah Type System (https://font.thmanyah.com/)
+   1. Thmanyah Serif Display (خط ثمانية للعناوين — 5 أوزان)
+   2. Thmanyah Serif Text    (خط ثمانية للنصوص — 5 أوزان)
+   3. Thmanyah Sans          (خط ثمانية الرقمي — 5 أوزان)
+   ========================================================================= */
+
+/* 1. Thmanyah Serif Display — Iconic Calligraphic Headings */
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah-serif-display-Light.woff2?v=1.2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah-serif-display-Regular.woff2?v=1.2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah-serif-display-Medium.woff2?v=1.2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah-serif-display-Bold.woff2?v=1.2") format("woff2");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah-serif-display-Black.woff2?v=1.2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. Thmanyah Serif Text — Editorial Reading & Descriptions */
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("/fonts/thmanyah-serif-text-Light.woff2?v=1.2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("/fonts/thmanyah-serif-text-Regular.woff2?v=1.2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("/fonts/thmanyah-serif-text-Medium.woff2?v=1.2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("/fonts/thmanyah-serif-text-Bold.woff2?v=1.2") format("woff2");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("/fonts/thmanyah-serif-text-Black.woff2?v=1.2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 3. Thmanyah Sans — Crisp Digital Interface, Controls & Numbers */
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah-sans-Light.woff2?v=1.2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah-sans-Regular.woff2?v=1.2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah-sans-Medium.woff2?v=1.2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah-sans-Bold.woff2?v=1.2") format("woff2");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah-sans-Black.woff2?v=1.2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Palette Constants (Strictly enforced) */
+  --palette-petrol: #0F3040;
+  --palette-slate: #464858;
+  --palette-terracotta: #A56F63;
+  --palette-peach: #D99B7F;
+
+  --font-en-display: "Manrope Variable", "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-en-body: "Inter Variable", "Manrope Variable", system-ui, -apple-system, sans-serif;
+
+  /* Official Thmanyah Pairing: Serif Display for Headings, Sans/Serif Text for UI & Copy */
+  --font-ar-display: "Thmanyah Serif Display", "Thmanyah Sans", serif;
+  --font-ar-serif: "Thmanyah Serif Text", "Thmanyah Serif Display", serif;
+  --font-ar-body: "Thmanyah Sans", "Thmanyah Serif Text", sans-serif;
+}
+
+/* DARK MODE — Deep Petrol Blue & Muted Blue-Gray (Never Pure Black) */
+:root,
+[data-theme="dark"] {
+  --bg-frame: #0B2532;
+  --bg-primary: #0F3040;
+  --bg-surface: #173A4B;
+  --bg-surface-hover: #1E4458;
+  --bg-slate-card: #464858;
+  --bg-secondary: rgba(70, 72, 88, 0.52);
+  --bg-subtle: rgba(70, 72, 88, 0.34);
+  --bg-elevated: #1A3E50;
+  --bg-hero-feature: #143647;
+  --bg-gif-stage: #F8F5F0;
+
+  --border-color: rgba(217, 155, 127, 0.15);
+  --border-strong: rgba(217, 155, 127, 0.36);
+  --border-slate: rgba(198, 202, 212, 0.12);
+
+  --text-primary: #F6F1EC;
+  --text-secondary: #C8CCD6;
+  --text-muted: #989EAD;
+
+  --terracotta: #A56F63;
+  --terracotta-deep: #8A5347;
+  --peach: #D99B7F;
+  --petrol: #0F3040;
+  --slate: #464858;
+
+  --on-peach: #0F3040;
+  --on-terracotta: #FAF6F2;
+  --on-petrol: #F6F1EC;
+
+  --anatomy-silhouette: #133445;
+  --anatomy-structural: #214354;
+  --anatomy-resting: #464858;
+  --anatomy-resting-hover: #62657A;
+  --anatomy-selected: #D99B7F;
+  --anatomy-target: #9E5E50;
+  --anatomy-stroke: rgba(246, 241, 236, 0.28);
+  --anatomy-outline: rgba(217, 155, 127, 0.35);
+
+  --shadow-card: 0 10px 30px -12px rgba(7, 22, 30, 0.48);
+  --shadow-elevated: 0 22px 48px -14px rgba(6, 19, 26, 0.65);
+}
+
+/* LIGHT MODE — Warm Editorial Alabaster & Petrol/Slate Precision */
+[data-theme="light"] {
+  --bg-frame: #EAE2D8;
+  --bg-primary: #F7F3EE;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #FCF9F5;
+  --bg-slate-card: #464858;
+  --bg-secondary: #EDE6DD;
+  --bg-subtle: rgba(15, 48, 64, 0.05);
+  --bg-elevated: #FFFFFF;
+  --bg-hero-feature: #0F3040;
+  --bg-gif-stage: #FAF8F5;
+
+  --border-color: rgba(15, 48, 64, 0.10);
+  --border-strong: rgba(165, 111, 99, 0.38);
+  --border-slate: rgba(70, 72, 88, 0.14);
+
+  --text-primary: #0F3040;
+  --text-secondary: #464858;
+  --text-muted: #6E7183;
+
+  --terracotta: #A56F63;
+  --terracotta-deep: #854E42;
+  --peach: #D99B7F;
+  --petrol: #0F3040;
+  --slate: #464858;
+
+  --on-peach: #0F3040;
+  --on-terracotta: #FAF6F2;
+  --on-petrol: #F6F1EC;
+
+  --anatomy-silhouette: #EFE8DF;
+  --anatomy-structural: #DFD6CA;
+  --anatomy-resting: #AEB2BE;
+  --anatomy-resting-hover: #8C90A0;
+  --anatomy-selected: #D99B7F;
+  --anatomy-target: #8E5448;
+  --anatomy-stroke: rgba(15, 48, 64, 0.26);
+  --anatomy-outline: rgba(15, 48, 64, 0.28);
+
+  --shadow-card: 0 8px 26px -10px rgba(15, 48, 64, 0.08);
+  --shadow-elevated: 0 24px 52px -16px rgba(15, 48, 64, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-synthesis: none;
+  transition:
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================================
+   Bilingual Typography Discipline (Zero Inheritance Leakage)
+   ========================================================================= */
+html[dir="ltr"],
+html[dir="ltr"] body,
+html[dir="ltr"] button,
+html[dir="ltr"] input,
+html[dir="ltr"] select,
+html[dir="ltr"] textarea {
+  font-family: var(--font-en-body);
+}
+
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] h4,
+html[dir="ltr"] .font-display {
+  font-family: var(--font-en-display);
+  letter-spacing: -0.024em;
+}
+
+html[dir="ltr"] .font-editorial-quote {
+  font-family: var(--font-en-display);
+  line-height: 1.45;
+}
+
+/* Arabic RTL — Official Thmanyah Fonts across 100% of DOM elements */
+html[dir="rtl"],
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  font-family: var(--font-ar-body);
+  font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+/* Iconic Thmanyah Serif Display + Stylistic Alternates ("ss01") on all Arabic Headings */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .font-display {
+  font-family: var(--font-ar-display);
+  font-feature-settings: "ss01" 1;
+  line-height: 1.38;
+}
+
+html[dir="rtl"] h1 {
+  font-weight: 900;
+}
+
+/* Keep pure numeric counters crisp in Thmanyah Sans while preserving Serif Display on text headings */
+html[dir="rtl"] .tabular-nums {
+  font-family: var(--font-ar-body);
+  font-feature-settings: normal;
+}
+
+html[dir="rtl"] .font-editorial-quote {
+  font-family: var(--font-ar-serif);
+  font-feature-settings: "ss01" 1;
+  line-height: 1.7;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Muscle Path Transitions */
+.anatomy-muscle-path {
+  cursor: pointer;
+  transition:
+    fill 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 220ms ease,
+    opacity 220ms ease,
+    filter 240ms ease;
+}
+
+.anatomy-muscle-group:focus-visible {
+  outline: none;
+}
+
+/* Subtle Pulse for Today's Target Indicator */
+@keyframes targetPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-target-pulse {
+  animation: targetPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom Clean Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(165, 111, 99, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(165, 111, 99, 0.5);
+}
+
+/* Mobile Bottom Nav Safe Area */
+.pb-safe-nav {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+.bottom-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
