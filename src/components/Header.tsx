@@ -9,6 +9,7 @@ import {
   User,
   LayoutGrid,
   PlayCircle,
+  Sparkles,
 } from 'lucide-react';
 import { useFitness } from '../store/FitnessContext';
 import { UI_STRINGS, formatClock, tText } from '../data/translations';
@@ -28,6 +29,7 @@ export const Header: React.FC = () => {
   const navItems: { id: AppTab; label: { en: string; ar: string }; icon: React.FC<{ className?: string }> }[] = [
     { id: 'dashboard', label: UI_STRINGS.nav.dashboard, icon: LayoutGrid },
     { id: 'workout', label: UI_STRINGS.nav.workout, icon: Dumbbell },
+    { id: 'freeWorkout', label: UI_STRINGS.nav.freeWorkout, icon: Sparkles },
     { id: 'progress', label: UI_STRINGS.nav.progress, icon: TrendingUp },
     { id: 'schedule', label: UI_STRINGS.nav.schedule, icon: Calendar },
     { id: 'settings', label: UI_STRINGS.nav.settings, icon: User },

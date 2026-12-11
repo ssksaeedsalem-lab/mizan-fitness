@@ -15,7 +15,20 @@ export type ScheduleTarget = MuscleGroupId | 'rest';
 
 export type WeekdayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6; // 0 = Sunday ... 6 = Saturday
 
-export type DifficultyLevel = 'beginner' | 'moderate';
+export type DifficultyLevel = 'beginner' | 'moderate' | 'advanced';
+
+export type FreeWorkoutLocation = 'home' | 'gym';
+export type FreeEquipmentChoice = 'dumbbells' | 'cables' | 'both' | 'bodyweight';
+export type FreeEquipmentItem = 'dumbbell' | 'cable' | 'bodyweight';
+export type FreeExperienceLevel = 'beginner' | 'intermediate' | 'advanced';
+export type FreeMuscleCategory =
+  | 'chest'
+  | 'back'
+  | 'shoulders'
+  | 'biceps'
+  | 'triceps'
+  | 'legs'
+  | 'core';
 
 export interface BilingualText {
   en: string;
@@ -42,6 +55,59 @@ export interface Exercise {
   restSeconds: number;
   difficulty: DifficultyLevel;
   safetyTips: BilingualList;
+  techniqueNote?: BilingualText;
+  commonMistakes?: BilingualList;
+  equipmentCategory?: FreeEquipmentItem;
+}
+
+export interface FreeExercise extends Exercise {
+  subMuscle: FreeMuscleCategory;
+  equipmentCategory: FreeEquipmentItem;
+  environments: FreeWorkoutLocation[];
+  jointFriendly: boolean;
+  techniqueNote: BilingualText;
+  commonMistakes: BilingualList;
+}
+
+export interface FreeQuestionnaireAnswers {
+  age: number;
+  heightCm?: number;
+  weightKg?: number;
+  location: FreeWorkoutLocation;
+  equipment: FreeEquipmentChoice;
+  experience: FreeExperienceLevel;
+  trainingDays: 2 | 3 | 4 | 5 | 6;
+  sessionMinutes: 20 | 30 | 45 | 60;
+}
+
+export interface FreePlannedExercise {
+  exerciseId: string;
+  sets: number;
+  reps: BilingualText;
+  defaultRepsCount: number;
+  restSeconds: number;
+}
+
+export interface FreeDayPlan {
+  weekday: WeekdayIndex;
+  isRestDay: boolean;
+  title: BilingualText;
+  subtitle: BilingualText;
+  focusCategories: FreeMuscleCategory[];
+  primaryMuscleGroup: MuscleGroupId;
+  estimatedMinutes: number;
+  exercises: FreePlannedExercise[];
+}
+
+export interface FreeGeneratedPlan {
+  id: string;
+  createdAt: string;
+  splitName: BilingualText;
+  splitSummary: BilingualText;
+  safetyNote: BilingualText;
+  answers: FreeQuestionnaireAnswers;
+  days: FreeDayPlan[];
+  completedDatesByWeekday: Record<string, string[]>;
 }
 
 export interface MuscleGroupMeta {
@@ -108,4 +174,10 @@ export interface UserProfile {
   soundEnabled: boolean;
 }
 
-export type AppTab = 'dashboard' | 'workout' | 'progress' | 'schedule' | 'settings';
+export type AppTab =
+  | 'dashboard'
+  | 'workout'
+  | 'freeWorkout'
+  | 'progress'
+  | 'schedule'
+  | 'settings';

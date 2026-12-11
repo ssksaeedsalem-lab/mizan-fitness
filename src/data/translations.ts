@@ -7,6 +7,8 @@ export const UI_STRINGS = {
   nav: {
     dashboard: { en: 'Studio', ar: 'الرئيسية' },
     workout: { en: 'Workout', ar: 'التمرين' },
+    freeWorkout: { en: 'Free Workout', ar: 'التمرين الحر' },
+    freeWorkoutShort: { en: 'Free', ar: 'الحر' },
     progress: { en: 'Progress', ar: 'التقدم' },
     schedule: { en: 'Schedule', ar: 'الجدول' },
     settings: { en: 'Profile', ar: 'الإعدادات' },
@@ -80,6 +82,13 @@ export const UI_STRINGS = {
     difficulty: { en: 'Level', ar: 'المستوى' },
     beginner: { en: 'Beginner', ar: 'مبتدئ' },
     moderate: { en: 'Moderate', ar: 'متوسط' },
+    advanced: { en: 'Advanced', ar: 'متقدم' },
+    techniqueTitle: { en: 'Correct Movement Technique', ar: 'التقنية الصحيحة للحركة' },
+    commonMistakesTitle: { en: 'Common Mistakes to Avoid', ar: 'أخطاء شائعة يجب تجنبها' },
+    painStopNotice: {
+      en: 'Stop the exercise immediately if you feel sharp joint pain or unusual discomfort.',
+      ar: 'توقّف عن أداء التمرين فوراً إذا شعرت بأي ألم حاد في المفاصل أو انزعاج غير طبيعي.',
+    },
     inspectExercise: { en: 'Form & Guide', ar: 'الشرح والأداء' },
     startExercise: { en: 'Start Exercise', ar: 'ابدأ التمرين' },
     equipment: { en: 'Home Setup', ar: 'الأدوات المنزلية' },
@@ -219,6 +228,130 @@ export const UI_STRINGS = {
     4: { en: 'Thursday', ar: 'الخميس', shortEn: 'Thu', shortAr: 'خميس' },
     5: { en: 'Friday', ar: 'الجمعة', shortEn: 'Fri', shortAr: 'جمعة' },
     6: { en: 'Saturday', ar: 'السبت', shortEn: 'Sat', shortAr: 'سبت' },
+  },
+
+  freeWorkout: {
+    badge: { en: 'Personalized Training Builder', ar: 'مصمم التمارين المخصص' },
+    title: { en: 'Free Workout', ar: 'التمرين الحر' },
+    introTitle: {
+      en: 'Design Your Personalized Workout Plan',
+      ar: 'صمّم خطتك التدريبية المخصصة لك',
+    },
+    introDesc: {
+      en: 'Build a tailored weekly training schedule matched to your available equipment—Dumbbells, Cable Machine, Both, or Bodyweight—your training environment, experience level, and weekly availability.',
+      ar: 'أنشئ جدولاً تدريبياً أسبوعياً مصمماً خصيصاً لمعداتك المتوفرة (الدمبل، جهاز الكيبل، كلاهما معاً، أو وزن الجسم)، ومكان تمرينك سواء في المنزل أو النادي، ومستوى خبرتك ووقتك المتاح.',
+    },
+    createPlanBtn: { en: 'Create My Plan', ar: 'أنشئ خطتك' },
+    regenerateBtn: { en: 'Regenerate Plan', ar: 'إعادة توليد الخطة' },
+    editSetupBtn: { en: 'Update Preferences', ar: 'تعديل الإعدادات' },
+    tabPlan: { en: 'My Weekly Plan', ar: 'خطتي الأسبوعية' },
+    tabBuilder: { en: 'Plan Setup', ar: 'إعداد الخطة' },
+    tabLibrary: { en: 'Exercise Library', ar: 'مكتبة التمارين الشاملة' },
+
+    // Questionnaire
+    stepOf: { en: 'Step', ar: 'الخطوة' },
+    step1Title: { en: 'Personal Profile', ar: 'المعلومات الشخصية' },
+    step1Desc: {
+      en: 'Used only to tailor joint-friendly movement selection and comfortable recovery intervals.',
+      ar: 'تُستخدم فقط لمراعاة التمارين المناسبة لعمرك وضمان فترات استشفاء مريحة وآمنة.',
+    },
+    step2Title: { en: 'Environment & Equipment', ar: 'بيئة التمرين والمعدات' },
+    step2Desc: {
+      en: 'Tell us where you train and which equipment you want in your sessions.',
+      ar: 'حدّد مكان تمرينك والمعدات المتاحة لديك ليختار النظام التمارين المطابقة لها.',
+    },
+    step3Title: { en: 'Experience & Weekly Rhythm', ar: 'الخبرة والجدول الأسبوعي' },
+    step3Desc: {
+      en: 'Choose realistic weekly frequency and session length—recovery days are built in automatically.',
+      ar: 'اختر عدد الأيام ومدة الحصة المناسبة لوقتك — سيتم توزيع أيام الاستشفاء والراحة تلقائياً.',
+    },
+
+    qAge: { en: '1. Age — How old are you?', ar: '١. العمر — كم عمرك؟' },
+    yearsUnit: { en: 'years', ar: 'سنة' },
+    qHeight: { en: '2. Height in cm (Optional)', ar: '٢. الطول بالسم (اختياري)' },
+    cmUnit: { en: 'cm', ar: 'سم' },
+    qWeight: { en: '3. Weight in kg (Optional)', ar: '٣. الوزن بالكجم (اختياري)' },
+    optionalPlaceholder: { en: 'Optional', ar: 'اختياري' },
+    optionalRespectNote: {
+      en: 'Height and weight are optional profile notes—never used to judge your body or prescribe restrictive targets.',
+      ar: 'الطول والوزن معلومات اختيارية تماماً — لا تُستخدم لتقييم شكل الجسم أو فرض أهداف مقيدة.',
+    },
+
+    qLocation: { en: '4. Workout Location — Where do you exercise?', ar: '٤. مكان التمرين — أين تتمرن؟' },
+    locHome: { en: 'Home', ar: 'المنزل' },
+    locHomeDesc: { en: 'Floor & standing movements, zero gym benches required', ar: 'تمارين منزلية عملية بدون أجهزة النادي الضخمة' },
+    locGym: { en: 'Gym', ar: 'النادي الرياضي' },
+    locGymDesc: { en: 'Full access to benches, cable stations & bars', ar: 'وصول كامل للبنشات وأبراج الكيبل ومحطات التدريب' },
+
+    qEquipment: { en: '5. Available Equipment — What equipment do you have?', ar: '٥. المعدات المتوفرة — ما الأدوات المتاحة لديك؟' },
+    eqDumbbells: { en: 'Dumbbells', ar: 'الدمبل' },
+    eqDumbbellsDesc: { en: 'Free-weight dumbbell strength & stability', ar: 'تمارين القوة والتوازن باستخدام الدمبل' },
+    eqCables: { en: 'Cable Machine', ar: 'جهاز الكيبل' },
+    eqCablesDesc: { en: 'Smooth constant-tension pulley movements', ar: 'شد عضلي مستمر وانسيابي عبر بكرات الكيبل' },
+    eqBoth: { en: 'Both Dumbbells & Cable Machine', ar: 'الدمبل وجهاز الكيبل معاً' },
+    eqBothDesc: { en: 'Complete hybrid combination for every muscle', ar: 'مزيج متكامل يجمع قوة الدمبل واستمرارية الكيبل' },
+    eqBodyweight: { en: 'Bodyweight Only', ar: 'وزن الجسم فقط' },
+    eqBodyweightDesc: { en: 'Zero equipment calisthenics & control', ar: 'تمارين متدرجة بوزن الجسم بدون أي معدات' },
+
+    qExperience: { en: '6. Experience Level', ar: '٦. مستوى الخبرة التدريبية' },
+    expBeginner: { en: 'Beginner', ar: 'مبتدئ' },
+    expBeginnerDesc: { en: 'Focus on clean technique & moderate volume', ar: 'تركيز على إتقان الأداء وحجم تدريبي مريح' },
+    expIntermediate: { en: 'Intermediate', ar: 'متوسط' },
+    expIntermediateDesc: { en: 'Balanced hypertrophy sets & progressive load', ar: 'توازن مثالي بين المجموعات والتدرج في المقاومة' },
+    expAdvanced: { en: 'Advanced', ar: 'متقدم' },
+    expAdvancedDesc: { en: 'Higher structured volume & targeted isolation', ar: 'حجم تدريبي أعلى مع تمارين عزل دقيقة' },
+
+    qDays: { en: '7. Training Days — Days per week', ar: '٧. أيام التمرين — كم يوماً في الأسبوع؟' },
+    daysPerWeek: { en: 'days / week', ar: 'أيام / أسبوع' },
+    restDaysIncluded: { en: 'recovery days included', ar: 'أيام استشفاء مدمجة' },
+
+    qDuration: { en: '8. Workout Duration — Time per session', ar: '٨. مدة التمرين — كم دقيقة للحصة الواحدة؟' },
+    minsPerSession: { en: 'min / session', ar: 'دقيقة / حصة' },
+
+    nextStep: { en: 'Next Step', ar: 'الخطوة التالية' },
+    prevStep: { en: 'Back', ar: 'السابق' },
+    generatePlanNow: { en: 'Generate My Personalized Plan', ar: 'توليد خطتي التدريبية الآن' },
+
+    // Plan View & Calendar
+    yourSplitLabel: { en: 'Personalized Weekly Split', ar: 'التقسيم الأسبوعي المخصص' },
+    weeklyProgressLabel: { en: 'Weekly Plan Progress', ar: 'تقدم الخطة الأسبوعية' },
+    completedWorkoutsCount: { en: 'days completed this week', ar: 'أيام مكتملة هذا الأسبوع' },
+    startDayWorkout: { en: 'Start Workout', ar: 'ابدأ التمرين' },
+    markDayCompleted: { en: 'Mark Completed', ar: 'تحديد كمكتمل' },
+    dayCompletedBadge: { en: 'Completed', ar: 'مكتمل' },
+    swapExercise: { en: 'Swap', ar: 'بدّل التمرين' },
+    chooseAlternative: { en: 'Choose Suitable Alternative', ar: 'اختر تمريناً بديلاً مناسباً' },
+    noAlternatives: { en: 'All matching exercises are already in today’s session', ar: 'جميع التمارين المطابقة مضافة بالفعل في هذا اليوم' },
+    restDayCardTitle: { en: 'Active Recovery & Rest Day', ar: 'يوم الراحة والاستشفاء العضلي' },
+    restDayCardDesc: {
+      en: 'Muscle growth and nervous-system adaptation happen during recovery. Hydrate well, take an easy walk, and enjoy gentle mobility.',
+      ar: 'تنمو العضلات وتتجدد طاقتك خلال أيام الراحة. احرص على شرب الماء، والمشي الخفيف، وإطالة العضلات بهدوء.',
+    },
+    upcomingRestDays: { en: 'Scheduled Recovery Days', ar: 'أيام الراحة القادمة' },
+
+    // Equipment & Muscle Filters
+    filterAllEquipment: { en: 'All Equipment', ar: 'كل المعدات' },
+    filterDumbbell: { en: 'Dumbbell', ar: 'دمبل' },
+    filterCable: { en: 'Cable Machine', ar: 'جهاز الكيبل' },
+    filterBodyweight: { en: 'Bodyweight', ar: 'وزن الجسم' },
+
+    filterAllMuscles: { en: 'All Muscles', ar: 'كل العضلات' },
+    muscleChest: { en: 'Chest', ar: 'الصدر' },
+    muscleBack: { en: 'Back', ar: 'الظهر' },
+    muscleShoulders: { en: 'Shoulders', ar: 'الأكتاف' },
+    muscleBiceps: { en: 'Biceps', ar: 'البايسبس' },
+    muscleTriceps: { en: 'Triceps', ar: 'الترايسبس' },
+    muscleLegs: { en: 'Legs', ar: 'الأرجل' },
+    muscleCore: { en: 'Abs & Core', ar: 'البطن والجذع' },
+
+    viewDetails: { en: 'Exercise Details', ar: 'تفاصيل التمرين' },
+    exercisesFound: { en: 'exercises available', ar: 'تمرين متاح' },
+    sessionProgress: { en: 'Workout Progress', ar: 'تقدم الحصة' },
+    exerciseXofY: { en: 'Exercise', ar: 'التمرين' },
+    markExerciseDone: { en: 'Mark Exercise Complete', ar: 'إتمام التمرين' },
+    exerciseCompleted: { en: 'Exercise Completed', ar: 'مكتمل' },
+    exitSession: { en: 'Exit Session', ar: 'إنهاء الخروج' },
+    safetyBannerTitle: { en: 'Technique & Joint Safety First', ar: 'الأداء الصحيح وسلامة المفاصل أولاً' },
   },
 } as const;
 

@@ -13,6 +13,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { EXERCISES, MUSCLE_GROUPS } from '../data/exercises';
+import { FREE_EXERCISES } from '../data/freeWorkoutLibrary';
 import { UI_STRINGS, formatClock, formatNumber, tText } from '../data/translations';
 import { useFitness } from '../store/FitnessContext';
 
@@ -37,7 +38,10 @@ export const LiveWorkoutPlayer: React.FC = () => {
   const NextIcon = isRtl ? ChevronLeft : ChevronRight;
 
   const currentExerciseId = activeSession.exerciseIds[activeSession.currentIndex];
-  const exercise = EXERCISES.find((e) => e.id === currentExerciseId) ?? EXERCISES[0];
+  const exercise =
+    EXERCISES.find((e) => e.id === currentExerciseId) ??
+    FREE_EXERCISES.find((e) => e.id === currentExerciseId) ??
+    EXERCISES[0];
   const muscleMeta = MUSCLE_GROUPS[activeSession.muscleGroup];
   const sets = activeSession.setsByExercise[exercise.id] ?? [];
 

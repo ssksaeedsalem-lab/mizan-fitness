@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutGrid, Dumbbell, TrendingUp, Calendar, User } from 'lucide-react';
+import { LayoutGrid, Dumbbell, TrendingUp, Calendar, User, Sparkles } from 'lucide-react';
 import { useFitness } from '../store/FitnessContext';
 import { UI_STRINGS, tText } from '../data/translations';
 import type { AppTab } from '../types';
@@ -10,6 +10,7 @@ export const MobileBottomNav: React.FC = () => {
   const items: { id: AppTab; label: { en: string; ar: string }; icon: React.FC<{ className?: string }> }[] = [
     { id: 'dashboard', label: UI_STRINGS.nav.dashboard, icon: LayoutGrid },
     { id: 'workout', label: UI_STRINGS.nav.workout, icon: Dumbbell },
+    { id: 'freeWorkout', label: UI_STRINGS.nav.freeWorkoutShort, icon: Sparkles },
     { id: 'progress', label: UI_STRINGS.nav.progress, icon: TrendingUp },
     { id: 'schedule', label: UI_STRINGS.nav.schedule, icon: Calendar },
     { id: 'settings', label: UI_STRINGS.nav.settings, icon: User },
@@ -25,7 +26,7 @@ export const MobileBottomNav: React.FC = () => {
         borderColor: 'var(--border-color)',
       }}
     >
-      <div className="grid grid-cols-5 h-16 px-1">
+      <div className="grid grid-cols-6 h-16 px-0.5">
         {items.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;

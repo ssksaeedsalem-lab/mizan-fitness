@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { DashboardView } from './components/DashboardView';
 import { TodaysWorkoutSection } from './components/TodaysWorkoutSection';
+import { FreeWorkoutView } from './components/FreeWorkoutView';
 import { LiveWorkoutPlayer } from './components/LiveWorkoutPlayer';
 import { ProgressView } from './components/ProgressView';
 import { ScheduleView } from './components/ScheduleView';
@@ -30,6 +31,8 @@ const AppShell: React.FC = () => {
           ) : (
             <TodaysWorkoutSection showMuscleSwitcher />
           ))}
+
+        {activeTab === 'freeWorkout' && <FreeWorkoutView />}
 
         {activeTab === 'progress' && <ProgressView />}
 

@@ -219,6 +219,8 @@ export const ExerciseDetailModal: React.FC = () => {
                     {tText(
                       ex.difficulty === 'beginner'
                         ? UI_STRINGS.workout.beginner
+                        : ex.difficulty === 'advanced'
+                        ? UI_STRINGS.workout.advanced
                         : UI_STRINGS.workout.moderate,
                       language
                     )}
@@ -368,6 +370,50 @@ export const ExerciseDetailModal: React.FC = () => {
               ))}
             </ol>
           </div>
+
+          {/* Optional Correct Movement Technique & Common Mistakes (Free Workout Library) */}
+          {ex.techniqueNote && (
+            <div
+              className="p-4 rounded-2xl border space-y-1.5"
+              style={{
+                backgroundColor: 'var(--bg-subtle)',
+                borderColor: 'var(--border-color)',
+              }}
+            >
+              <div className="text-xs font-bold" style={{ color: 'var(--peach)' }}>
+                {tText(UI_STRINGS.workout.techniqueTitle, language)}
+              </div>
+              <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                {tText(ex.techniqueNote, language)}
+              </p>
+            </div>
+          )}
+
+          {ex.commonMistakes && (
+            <div
+              className="p-4 rounded-2xl border space-y-2"
+              style={{
+                backgroundColor: 'var(--bg-primary)',
+                borderColor: 'var(--border-color)',
+              }}
+            >
+              <div className="text-xs font-bold" style={{ color: 'var(--terracotta)' }}>
+                {tText(UI_STRINGS.workout.commonMistakesTitle, language)}
+              </div>
+              <ul
+                className="space-y-1.5 ps-5 list-disc text-xs sm:text-sm"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {(language === 'ar' ? ex.commonMistakes.ar : ex.commonMistakes.en).map(
+                  (mistake, mIdx) => (
+                    <li key={mIdx} className="leading-relaxed">
+                      {mistake}
+                    </li>
+                  )
+                )}
+              </ul>
+            </div>
+          )}
 
           {/* Safety & Form Tips */}
           <div

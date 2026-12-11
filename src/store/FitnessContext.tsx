@@ -19,6 +19,7 @@ import {
   EXERCISES,
   MUSCLE_GROUPS,
 } from '../data/exercises';
+import { FREE_EXERCISES } from '../data/freeWorkoutLibrary';
 import { addDays, calculateStreak, getLast7Days, toLocalDateISO } from '../utils/dateUtils';
 import { calculateLoggedWorkoutCalories } from '../utils/calories';
 import { playSoftChime } from '../utils/sound';
@@ -103,6 +104,7 @@ interface FitnessContextValue {
   skipRestTimer: () => void;
   finishActiveSession: () => void;
   cancelActiveSession: () => void;
+  recordCustomWorkoutCompletion: (record: WorkoutSessionRecord, showModal?: boolean) => void;
 
   celebration: CompletionCelebration | null;
   dismissCelebration: () => void;
@@ -504,7 +506,9 @@ export const FitnessProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const completeSet = useCallback(
     (exerciseId: string, setIdx: number) => {
-      const ex = EXERCISES.find((e) => e.id === exerciseId);
+      const ex =
+        EXERCISES.find((e) => e.id === exerciseId) ??
+        FREE_EXERCISES.find((e) => e.id === exerciseId);
       const restSecs = ex?.restSeconds ?? 60;
 
       setActiveSession((prev) => {
@@ -621,6 +625,34 @@ export const FitnessProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setActiveSession(null);
   }, []);
 
+  const recordCustomWorkoutCompletion = useCallback(
+    (record: WorkoutSessionRecord, showModal = true) => {
+      const prevUnlocked = new Set(unlockedAchievementIds);
+      const nextHistory = [record, ...persisted.history];
+      const nextStreak = calculateStreak(nextHistory);
+      const last7 = new Set(getLast7Days().map((d) => d.dateISO));
+      const nextWeeklyDays = new Set(
+        nextHistory.filter((h) => last7.has(h.dateISO)).map((h) => h.dateISO)
+      ).size;
+      const nextPct = Math.min(
+        100,
+        Math.round((nextWeeklyDays / Math.max(1, persisted.profile.weeklyGoalDays)) * 100)
+      );
+      const nextUnlocked = computeUnlockedAchievements(nextHistory, nextStreak, nextPct);
+      const newlyUnlocked = nextUnlocked.filter((id) => !prevUnlocked.has(id));
+
+      if (persisted.profile.soundEnabled) {
+        playSoftChime('workoutComplete');
+      }
+
+      setPersisted((p) => ({ ...p, history: nextHistory }));
+      if (showModal) {
+        setCelebration({ record, unlockedIds: newlyUnlocked });
+      }
+    },
+    [persisted.history, persisted.profile, unlockedAchievementIds]
+  );
+
   const dismissCelebration = useCallback(() => {
     setCelebration(null);
   }, []);
@@ -722,6 +754,7 @@ export const FitnessProvider: React.FC<{ children: React.ReactNode }> = ({ child
     skipRestTimer,
     finishActiveSession,
     cancelActiveSession,
+    recordCustomWorkoutCompletion,
 
     celebration,
     dismissCelebration,
